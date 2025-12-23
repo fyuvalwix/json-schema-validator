@@ -23,7 +23,7 @@ public class MinMaxContainsValidator extends BaseJsonValidator {
 
         JsonNode minNode = parentSchema.getSchemaNode().get("minContains");
         if (null != minNode) {
-            if (!minNode.isNumber() || !minNode.canConvertToExactIntegral() || minNode.intValue() < 0) {
+            if (!minNode.isNumber() || !minNode.isIntegralNumber() || minNode.intValue() < 0) {
                 report("minContains", schemaPath);
             } else {
                 min = minNode.intValue();
@@ -32,7 +32,7 @@ public class MinMaxContainsValidator extends BaseJsonValidator {
 
         JsonNode maxNode = parentSchema.getSchemaNode().get("maxContains");
         if (null != maxNode) {
-            if (!maxNode.isNumber() || !maxNode.canConvertToExactIntegral() || maxNode.intValue() < 0) {
+            if (!maxNode.isNumber() || !maxNode.isIntegralNumber() || maxNode.intValue() < 0) {
                 report("maxContains", schemaPath);
             } else {
                 max = maxNode.intValue();

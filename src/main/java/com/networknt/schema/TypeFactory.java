@@ -74,9 +74,9 @@ public class TypeFactory {
             if (node.isIntegralNumber())
                 return JsonType.INTEGER;
             if (node.isNumber())
-                if (config != null && config.isJavaSemantics() && node.canConvertToExactIntegral())
+                if (config.isJavaSemantics() && node.canConvertToLong() && (node.asText().indexOf('.') == -1))
                     return JsonType.INTEGER;
-                else if (config != null && config.isLosslessNarrowing() && node.canConvertToExactIntegral())
+                else if (config.isLosslessNarrowing() && node.asText().endsWith(".0"))
                     return JsonType.INTEGER;
                 else
                     return JsonType.NUMBER;
