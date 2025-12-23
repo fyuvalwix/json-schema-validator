@@ -30,7 +30,7 @@ public class MinItemsValidator extends BaseJsonValidator implements JsonValidato
 
     public MinItemsValidator(String schemaPath, JsonNode schemaNode, JsonSchema parentSchema, ValidationContext validationContext) {
         super(schemaPath, schemaNode, parentSchema, ValidatorTypeCode.MIN_ITEMS, validationContext);
-        if (schemaNode.canConvertToExactIntegral()) {
+        if (schemaNode.isIntegralNumber()) {
             min = schemaNode.intValue();
         }
         this.validationContext = validationContext;

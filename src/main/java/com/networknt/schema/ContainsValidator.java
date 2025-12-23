@@ -53,11 +53,11 @@ public class ContainsValidator extends BaseJsonValidator {
 
             JsonNode parentSchemaNode = parentSchema.getSchemaNode();
             Optional.ofNullable(parentSchemaNode.get(ValidatorTypeCode.MAX_CONTAINS.getValue()))
-                    .filter(JsonNode::canConvertToExactIntegral)
+                    .filter(JsonNode::isIntegralNumber)
                     .ifPresent(node -> this.max = node.intValue());
 
             Optional.ofNullable(parentSchemaNode.get(ValidatorTypeCode.MIN_CONTAINS.getValue()))
-                    .filter(JsonNode::canConvertToExactIntegral)
+                    .filter(JsonNode::isIntegralNumber)
                     .ifPresent(node -> this.min = node.intValue());
         } else {
             this.schema = null;
